@@ -1,0 +1,31 @@
+name: Guard proprietary demo paths
+
+on:
+  push:
+    branches: [main, gh-pages]
+    paths:
+      - 'sorting-math-arena-demo/**'
+      - '.github/CODEOWNERS'
+      - '.github/workflows/guard-demo.yml'
+  pull_request:
+    branches: [main, gh-pages]
+    paths:
+      - 'sorting-math-arena-demo/**'
+      - '.github/CODEOWNERS'
+      - '.github/workflows/guard-demo.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  owner-authorized-change:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify authorized actor
+        shell: bash
+        run: |
+          echo "Actor: ${GITHUB_ACTOR}"
+          if [[ "${GITHUB_ACTOR}" != "neeraj5660" && "${GITHUB_ACTOR}" != "github-actions[bot]" ]]; then
+            echo "Only the repository owner may change the proprietary public demo or its deployment controls."
+            exit 1
+          fi
